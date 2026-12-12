@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>DONIK</title>
+  <style>
+    body { font-family: sans-serif; margin: 0; background: #1a1a2e; color: #eee; padding: 20px; }
+    #chat { width: 100%; max-width: 400px; background: #2a2a4a; padding: 15px; border-radius: 10px; min-height: 300px; overflow-y: auto; margin-bottom: 15px; }
+    .msg { margin-bottom: 8px; }
+    .you { color: #0f0; }
+    .bot { color: #0ff; }
+    input { width: 70%; padding: 10px; }
+    button { padding: 10px 15px; background: #0f0; color: #000; }
+  </style>
+</head>
+<body>
+  <h3>DONIK</h3>
+  <div id="chat">Привет. Напиши «привет», «как дела» или «пока».</div>
+  <input type="text" id="inp" placeholder="Сообщение">
+  <button onclick="send()">Отправить</button>
+
+  <script>
+    function agent(m) {
+      var x = m.toLowerCase();
+      if (x === "пока") return "Пока! Заходи ещё.";
+      if (x === "привет") return "Привет. Чем займёмся?";
+      if (x === "как дела") return "Нормально. А у тебя?";
+      return "«" + m + "». Расскажешь, что с этим делать?";
+    }
+    function send() {
+      var text = inp.value.trim();
+      if (!text) return;
+      chat.innerHTML += "<div class='msg'><span class='you'>Ты: </span>" + text + "</div><div class='msg'><span class='bot'>DONIK: </span>" + agent(text) + "</div>";
+      inp.value = "";
+      chat.scrollTop = chat.scrollHeight;
+    }
+    var chat = document.getElementById('chat');
+  </script>
+</body>
+</html>
