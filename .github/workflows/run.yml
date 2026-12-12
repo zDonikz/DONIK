@@ -1,8 +1,8 @@
-name: Собираем ДОНИК
+name: Sobiraem DONIK
 
 on:
   push:
-    branches: [ главный ]
+    branches: [ main ]
   workflow_dispatch:
 
 jobs:
@@ -12,10 +12,10 @@ jobs:
       - name: Забрать код
         uses: actions/checkout@v4
 
-      - name: Поставить Python
+      - name: Установить Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
 
-      - name: Проверить код
+      - name: Проверить main.py
         run: python -m py_compile main.py
