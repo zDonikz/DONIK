@@ -2,76 +2,81 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>DONIK</title>
   <style>
     * { box-sizing: border-box; }
-    body {
+    html, body {
       margin: 0;
-      height: 100vh;
+      height: 100%;
       font-family: system-ui, -apple-system, sans-serif;
-      background: #0f0f1a;
+      background: linear-gradient(180deg, #0d0d1a 0%, #1a0d3a 100%);
       color: #e0e0e0;
+    }
+    body {
+      height: 100dvh;
       display: flex;
       flex-direction: column;
     }
     h1 {
-      margin: 24px 20px 12px;
-      font-size: 24px;
+      margin: 20px 20px 10px;
+      font-size: 28px;
       text-align: center;
-      color: #8a8aff;
+      color: #a8a8ff;
     }
     #chat {
       flex: 1;
-      padding: 20px;
+      padding: 20px 20px 12px;
       overflow-y: auto;
     }
-    .msg {
-      margin-bottom: 14px;
-      font-size: 15px;
-      line-height: 1.4;
-    }
+    .msg { margin-bottom: 12px; }
     .bubble {
       padding: 12px 14px;
-      border-radius: 16px;
-      max-width: 70%;
+      border-radius: 18px;
+      max-width: 80%;
+      font-size: 15px;
+      line-height: 1.5;
     }
     .you {
-      background: #1a237e;
+      background: rgba(255, 255, 255, 0.08);
       color: #fff;
       margin-left: auto;
     }
     .bot {
-      background: #1a0f3a;
-      color: #b8a8f0;
+      background: rgba(170, 13, 70, 0.25);
+      color: #d8a8ff;
       margin-right: auto;
     }
     .footer {
+      width: 100%;
+      padding: 14px 20px;
+      padding-bottom: calc(14px + env(safe-area-inset-bottom));
+      background: rgba(26, 26, 42, 0.9);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
       display: flex;
-      padding: 16px 20px;
-      background: #1a1a2a;
-      border-top: 1px solid #2a2a4a;
+      gap: 12px;
+      align-items: center;
     }
     #inp {
       flex: 1;
-      padding: 12px 16px;
-      border: 1px solid #2a2a4a;
-      border-radius: 12px;
-      background: #1a1a2a;
+      padding: 14px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      background: #1a1a2e;
       color: #fff;
       font-size: 15px;
       outline: none;
     }
     #btn {
-      padding: 12px 20px;
+      padding: 14px 22px;
       border: none;
-      border-radius: 12px;
-      background: #00e5ff;
+      border-radius: 14px;
+      background: #00d4ff;
       color: #000;
       font-size: 15px;
       cursor: pointer;
     }
-    #btn:active { transform: scale(0.96); }
+    #btn:active { transform: scale(0.97); }
   </style>
 </head>
 <body>
